@@ -36,6 +36,7 @@ class HackTheBoxMachine:
             self.release_date_string = json_data["release"]
             self.release_date_date = datetime.datetime.strptime(self.release_date_string, '%Y-%m-%dT%H:%M:%S.%fZ')
             self.release_date = self.release_date_date.strftime("%Y-%m-%d")
+            self.is_friday_machine = True if self.release_date_date.weekday() == 4 else False
 
         if json_data.get("os"):
             self.os = json_data["os"]
@@ -198,6 +199,11 @@ class DiscordBot(commands.Bot):
         if len(machines) > 0:
             text = "The following machines are upcoming:\n"
             for m in machines:
+                is_friday_machine = False
+
+                if hasattr(m, "is_friday_machine"):
+                    is_friday_machine = m.is_friday_machine
+
                 channel_created = False
                 for channel in channels:
                     if channel.casefold() == m.name.casefold():
@@ -205,7 +211,7 @@ class DiscordBot(commands.Bot):
                 icon = ":white_check_mark:" if channel_created else ":x:"
                 text += f"\n- {m.to_discord_string()} (Channel {icon})"
 
-                if not channel_created:
+                if not channel_created and is_friday_machine:
                     channel_new = await category.guild.create_text_channel(m.name, category=category, topic=m.to_discord_string(False))
                     if hasattr(m, "info_status") and len(m.info_status) > 0:
                         await channel_new.send(f"```{m.info_status}```")
