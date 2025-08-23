@@ -209,7 +209,10 @@ class DiscordBot(commands.Bot):
                     if channel.casefold() == m.name.casefold():
                         channel_created = True
                 icon = ":white_check_mark:" if channel_created else ":x:"
-                text += f"\n- {m.to_discord_string()} (Channel {icon})"
+                text += f"\n- {m.to_discord_string()}"
+
+                if is_saturday_machine:
+                    text += f"(Channel {icon})"
 
                 if not channel_created and is_saturday_machine:
                     channel_new = await category.guild.create_text_channel(m.name, category=category, topic=m.to_discord_string(False))
