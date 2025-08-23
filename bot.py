@@ -212,7 +212,7 @@ class DiscordBot(commands.Bot):
                 text += f"\n- {m.to_discord_string()}"
 
                 if is_saturday_machine:
-                    text += f"(Channel {icon})"
+                    text += f" (Channel {icon})"
 
                 if not channel_created and is_saturday_machine:
                     channel_new = await category.guild.create_text_channel(m.name, category=category, topic=m.to_discord_string(False))
