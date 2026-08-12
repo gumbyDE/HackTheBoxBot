@@ -6,6 +6,7 @@ import datetime
 import discord
 from discord.ext import commands, tasks
 from typing import Optional
+from json import loads
 
 
 TASK_CREATE_CHANNEL_TIME = datetime.time(hour=17, minute=0)
@@ -102,11 +103,12 @@ class HackTheBoxMachine:
 
 
 class HackTheBox:
-    URL_BASE = "https://labs.hackthebox.com/api/v4"
-    URL_UPCOMING_MACHINES = f"{URL_BASE}/machine/unreleased"
-    URL_ACTIVE_MACHINES = f"{URL_BASE}/machine/paginated?per_page=100"
-    URL_RUNNING_MACHINE = f"{URL_BASE}/machine/active"
-    URL_MACHINE_INFO = f"{URL_BASE}/machine/profile/"
+    URL_BASE_V4 = "https://labs.hackthebox.com/api/v4"
+    URL_BASE_V5 = "https://labs.hackthebox.com/api/v5"
+    URL_UPCOMING_MACHINES = f"{URL_BASE_V5}/machines"
+    URL_ACTIVE_MACHINES = f"{URL_BASE_V4}/machine/paginated?per_page=100"
+    URL_RUNNING_MACHINE = f"{URL_BASE_V4}/machine/active"
+    URL_MACHINE_INFO = f"{URL_BASE_V4}/machine/profile/"
 
     def __init__(self, token):
         self.token = token
@@ -127,8 +129,8 @@ class HackTheBox:
             return HackTheBoxMachine(result_json["info"])
 
     def get_list_of_upcoming_machines(self) -> list[HackTheBoxMachine]:
-        result = requests.get(self.URL_UPCOMING_MACHINES, headers=self.headers)
-        result_json = result.json()
+        result = requests.get(self.URL_UPCOMING_MACHINES, headers=self.headers, json={'per_page':50,'state':'unreleased'})
+        result_json = loads(result.text)
 
         machines = []
         for machine in result_json["data"]:
