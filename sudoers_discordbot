@@ -1,1 +1,0 @@
-bot ALL = (root) NOPASSWD: /usr/bin/systemctl restart discordbot
