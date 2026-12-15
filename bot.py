@@ -258,6 +258,7 @@ if __name__ == "__main__":
     intents.message_content = True
     bot = DiscordBot(intents=intents, command_prefix=".", self_bot=False)
     bot.run(getenv("DISCORD_TOKEN"))
+
     # htb.get_active_machine()
     # htb.get_list_of_active_machines()
     # htb.get_list_of_upcoming_machines()
